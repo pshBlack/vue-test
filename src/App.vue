@@ -32,6 +32,35 @@ const openDrawer = () => {
   drawerOpen.value = true;
 };
 
+const addToFavorite = async (item) => {
+  try {
+    if (!item.isFavorite) {
+      const obj = {
+        item_id: item.id,
+      };
+      item.isFavorite = true;
+      const { data } = await axios.post(
+        `https://06e10ab14caec01d.mokky.dev/favorites`,
+        obj
+      );
+
+      item.favoriteId = data.id;
+    } else {
+      item.isFavorite = false;
+      await axios.delete(
+        "https://06e10ab14caec01d.mokky.dev/favorites/" + item.favoriteId
+      );
+      item.favoriteId = null;
+    }
+  } catch (e) {
+    console.log(e);
+  }
+};
+
+provide("favoriteActions", {
+  addToFavorite,
+});
+
 // const addToCart = (item) => {
 //   cart.value.push(item);
 //   item.isAdded = true;
