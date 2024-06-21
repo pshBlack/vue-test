@@ -50,6 +50,7 @@ const addToFavorite = async (item) => {
       await axios.delete(
         "https://06e10ab14caec01d.mokky.dev/favorites/" + item.favoriteId
       );
+      console.log(item);
       item.favoriteId = null;
     }
   } catch (e) {
