@@ -18,6 +18,7 @@ onMounted(async () => {
     console.log(err);
   }
 });
+const { addToFavorite } = inject("favoriteActions");
 </script>
 
 <template>
