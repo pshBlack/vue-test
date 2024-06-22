@@ -7,11 +7,7 @@ import axios from "axios";
 
 const cart = ref([]);
 
-const isCreatingOrder = ref(false);
 const drawerOpen = ref(false);
-const cartIsEmpty = computed(() => {
-  return cart.value.length === 0;
-});
 
 const onClickCart = (item) => {
   if (!item.isAdded) {
@@ -20,10 +16,6 @@ const onClickCart = (item) => {
     removeFromCart(item);
   }
 };
-
-const cartButtonDisabled = computed(() => {
-  return isCreatingOrder.value || cartIsEmpty.value;
-});
 
 const closeDrawer = () => {
   drawerOpen.value = false;
@@ -62,19 +54,6 @@ provide("favoriteActions", {
   addToFavorite,
 });
 
-// const addToCart = (item) => {
-//   cart.value.push(item);
-//   item.isAdded = true;
-// };
-
-// const removeFromCart = (item) => {
-//   const index = cart.value.findIndex((cartItem) => cartItem.id === item.id);
-//   if (index !== -1) {
-//     cart.value.splice(index, 1);
-//     item.isAdded = false;
-//   }
-// };
-
 const addToCart = (item) => {
   cart.value.push(item);
   item.isAdded = true;
@@ -88,26 +67,6 @@ const removeFromCart = (item) => {
 const vatPrice = computed(() => {
   return Math.round(totalPrice.value * 0.2);
 });
-
-const createOrder = async () => {
-  try {
-    isCreatingOrder.value = true;
-    const { data } = await axios.post(
-      "https://06e10ab14caec01d.mokky.dev/orders",
-      {
-        items: cart.value,
-        totalPrice: totalPrice.value,
-      }
-    );
-    cart.value = [];
-
-    return data;
-  } catch (e) {
-    console.log(e);
-  } finally {
-    isCreatingOrder.value = false;
-  }
-};
 
 watch(
   cart,
@@ -135,8 +94,6 @@ const totalPrice = computed(() => {
     v-if="drawerOpen"
     :totalPrice="totalPrice"
     :vatPrice="vatPrice"
-    @create-order="createOrder"
-    :button-disabled="cartButtonDisabled"
   />
 
   <div class="bg-white w-4/5 m-auto rounded-xl shadow-xl mt-14">
