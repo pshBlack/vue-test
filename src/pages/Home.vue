@@ -48,17 +48,10 @@ onMounted(async () => {
   }));
 });
 
-const proxy = {
-  protocol: "http",
-  host: "51.254.121.123",
-  port: 8088,
-};
-
 const fetchFavorites = async () => {
   try {
     const { data: favorites } = await axios.get(
-      `https://06e10ab14caec01d.mokky.dev/favorites`,
-      { proxy }
+      `https://06e10ab14caec01d.mokky.dev/favorites`
     );
     items.value = items.value.map((item) => {
       const favorite = favorites.find(
@@ -91,8 +84,7 @@ const fetchItems = async () => {
 
     const { data } = await axios.get(
       `https://06e10ab14caec01d.mokky.dev/items`,
-      { params },
-      { proxy }
+      { params }
     );
     items.value = data.map((obj) => ({
       ...obj,
