@@ -7,7 +7,7 @@ on:
 
 jobs:
   hello:
-    runs-on: ubuntu-24.02
+    runs-on: ubuntu-24.04
     steps:
       - name: Say Hello
         run: echo "Hello, Github Actions!"
